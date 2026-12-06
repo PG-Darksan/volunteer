@@ -635,6 +635,27 @@ def clean_desc(text: str, limit: int = 160) -> str:
     return t
 
 
+# 公開する説明文・日程文の上限 (掲載元の紹介文を転載しない。 主催者名など事実の短い文だけを出す)
+PUBLIC_TEXT_LIMIT = 60
+
+
+def public_desc(text: str) -> str:
+    t = re.sub(r"\s+", " ", html.unescape(text or "")).strip()
+    if len(t) > PUBLIC_TEXT_LIMIT:
+        t = t[: PUBLIC_TEXT_LIMIT - 1].rstrip() + "…"
+    return t
+
+
+def public_schedule(text: str, schedule_type: str) -> str:
+    # 日程の欄に団体の募集文がそのまま入る事がある。 長い物は日付つきなら切り詰め、 随時募集は定型文にする
+    t = re.sub(r"\s+", " ", text or "").strip()
+    if len(t) <= PUBLIC_TEXT_LIMIT:
+        return t
+    if schedule_type == "dated":
+        return t[: PUBLIC_TEXT_LIMIT - 1].rstrip() + "…"
+    return "随時募集中（詳細は掲載元）"
+
+
 def parse_json_ld_events(html_body: str) -> list[dict[str, Any]]:
     blocks = re.findall(
         r'<script[^>]*type=["\']application/ld\+json["\'][^>]*>(.*?)</script>',
@@ -909,7 +930,10 @@ def make_event(
     lat: float | None = None,
     lng: float | None = None,
     require_volunteer_kw: bool = False,
+    shown_description: str | None = None,
 ) -> dict[str, Any] | None:
+    # description は分野・除外の判定にだけ使う。 画面に出す文は shown_description
+    # (省くと description の短い抜粋)。 掲載元の紹介文を出さない時は "" を渡す
     title = clean_title(title)
     if not title or not url.startswith("http"):
         return None
@@ -960,7 +984,7 @@ def make_event(
         "scheduleType": schedule_type,
         "start": start_iso,
         "end": end_iso,
-        "scheduleText": schedule_text,
+        "scheduleText": public_schedule(schedule_text, schedule_type),
         "area": area,
         "venue": clean_title(venue) if venue else area,
         "lat": glat,
@@ -973,7 +997,7 @@ def make_event(
         "oneDay": bool(one_day or schedule_type == "dated"),
         "studentOk": bool(student_ok),
         "tags": clean_tags,
-        "description": clean_desc(description),
+        "description": public_desc(description if shown_description is None else shown_description),
         "url": url,
     }
 
@@ -1142,6 +1166,7 @@ def _parse_activo_page(body: str, pref_default: str | None, now: dt.datetime, se
             student_ok=student_ok,
             tags=tags,
             description=desc,
+            shown_description="",
         )
         if ev:
             seen_ids.add(raw_id)
@@ -1247,6 +1272,7 @@ def fetch_vokatsu(now: dt.datetime) -> list[dict[str, Any]]:
                 student_ok=student_ok,
                 tags=tag_texts[:4],
                 description=desc,
+                shown_description="",
             )
             if ev:
                 results.append(ev)
@@ -1518,6 +1544,7 @@ def fetch_kokuchpro(now: dt.datetime) -> list[dict[str, Any]]:
                 student_ok=("学生" in title or "高校生" in title or "どなたでも" in desc),
                 tags=[t for t in ("単発OK", "無料" if fee_val == 0 else "", "初心者歓迎" if ("初心者" in title or "初めて" in title) else "") if t],
                 description=desc,
+                shown_description="",
                 lat=glat,
                 lng=glng,
                 require_volunteer_kw=True,
