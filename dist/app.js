@@ -210,7 +210,7 @@
       desc: '地元の清掃・地域活動・子ども支援などのボランティアメンバー募集掲示板',
       aggregated: false,
       urlFor: function (pref) {
-        return pref ? 'https://jmty.jp/' + pref.slug + '/com-vol' : 'https://jmty.jp/all/com-vol';
+        return pref ? 'https://jmty.jp/' + pref.slug + '/com-npo' : 'https://jmty.jp/all/com-npo';
       },
     },
     {
