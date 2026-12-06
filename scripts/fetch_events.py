@@ -1301,7 +1301,7 @@ def fetch_vokatsu(now: dt.datetime) -> list[dict[str, Any]]:
                 one_day=True,
                 student_ok=True,
                 tags=(card_tags + ["スポーツ"])[:4],
-                description="ぼ活！スポーツボランティアポータル掲載のボランティア募集。",
+                description="ぼ活！スポーツボランティアポータル掲載のボランティア募集",
             )
             if ev:
                 results.append(ev)
@@ -1398,7 +1398,7 @@ def fetch_greenbird(now: dt.datetime) -> list[dict[str, Any]]:
                 one_day=True,
                 student_ok=True,
                 tags=["初心者歓迎", "単発OK", "無料", "手ぶらOK"],
-                description="トング・ごみ袋は貸出あり。手ぶらで気軽に参加できる街の清掃・ごみ拾いボランティア活動です。",
+                description="トング・ごみ袋は貸出あり。手ぶらで参加できる街の清掃・ごみ拾い活動",
                 lat=tlat,
                 lng=tlng,
             )
@@ -1668,7 +1668,7 @@ def fetch_tvac(now: dt.datetime) -> list[dict[str, Any]]:
                 one_day=one_day,
                 student_ok=student_ok,
                 tags=tags[:4],
-                description=f"東京ボランティア・市民活動センター（ボラ市民ウェブ）掲載。主催：{org}" if org else "ボラ市民ウェブ掲載のボランティア募集。",
+                description=f"東京ボランティア・市民活動センター（ボラ市民ウェブ）掲載。主催：{org}" if org else "ボラ市民ウェブ掲載のボランティア募集",
             )
             if ev:
                 results.append(ev)
@@ -1724,7 +1724,7 @@ def fetch_otagaisama(now: dt.datetime) -> list[dict[str, Any]]:
                 one_day=bool(start),
                 student_ok=True,
                 tags=(["募集中"] + [a for a in attrs if a != "その他"])[:4],
-                description="社会福祉法人世田谷ボランティア協会に掲載されている地域のボランティア募集情報です。",
+                description="社会福祉法人世田谷ボランティア協会掲載の地域ボランティア募集",
             )
             if ev:
                 results.append(ev)
