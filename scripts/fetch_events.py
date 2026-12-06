@@ -646,6 +646,10 @@ def public_desc(text: str) -> str:
     return t
 
 
+def has_clock_time(text: str) -> bool:
+    return bool(re.search(r"\d{1,2}[:：]\d{2}", text or ""))
+
+
 def public_schedule(text: str, schedule_type: str) -> str:
     # 日程の欄に団体の募集文がそのまま入る事がある。 長い物は日付つきなら切り詰め、 随時募集は定型文にする
     t = re.sub(r"\s+", " ", text or "").strip()
@@ -931,6 +935,7 @@ def make_event(
     lng: float | None = None,
     require_volunteer_kw: bool = False,
     shown_description: str | None = None,
+    time_known: bool | None = None,
 ) -> dict[str, Any] | None:
     # description は分野・除外の判定にだけ使う。 画面に出す文は shown_description
     # (省くと description の短い抜粋)。 掲載元の紹介文を出さない時は "" を渡す
@@ -956,6 +961,9 @@ def make_event(
             return None
         start_iso = start.isoformat(timespec="seconds")
         end_iso = end.isoformat(timespec="seconds")
+        # 掲載元に時刻が無い日付は 9:00 を仮に入れているだけなので、 画面では日付だけを出す (allDay)
+        if time_known is None:
+            time_known = has_clock_time(schedule_text) if schedule_text else True
     else:
         start_iso = None
         end_iso = None
@@ -975,7 +983,7 @@ def make_event(
         if len(clean_tags) >= 4:
             break
 
-    return {
+    ev: dict[str, Any] = {
         "id": f"{source}-{raw_id}",
         "source": source,
         "sourceName": meta["name"],
@@ -1000,6 +1008,9 @@ def make_event(
         "description": public_desc(description if shown_description is None else shown_description),
         "url": url,
     }
+    if schedule_type == "dated" and time_known is False:
+        ev["allDay"] = True
+    return ev
 
 
 # ---------------------------------------------------------------------------
@@ -1682,6 +1693,7 @@ def fetch_tvac(now: dt.datetime) -> list[dict[str, Any]]:
                 start=start,
                 end=end,
                 schedule_text=schedule_text,
+                time_known=has_clock_time(title),
                 pref_hint=detect_pref(title) or "東京",
                 locality="",
                 venue=f"東京都内（{org}）" if org else "東京都内（詳細は公式サイト）",
@@ -1738,6 +1750,7 @@ def fetch_otagaisama(now: dt.datetime) -> list[dict[str, Any]]:
                 start=start,
                 end=end,
                 schedule_text="募集中（詳細は公式サイト）" if not start else "",
+                time_known=has_clock_time(title),
                 pref_hint="東京",
                 locality="世田谷",
                 venue="東京都世田谷区周辺（詳細は公式サイト）",

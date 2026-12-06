@@ -516,7 +516,9 @@
   function formatEventDate(ev) {
     if (ev.scheduleType === 'dated' && ev.start) {
       const p = toJstParts(ev.start);
-      return p.month + '/' + p.day + '(' + DOW[p.dow] + ') ' + formatEventTime(ev.start) + '〜' + formatEventTime(ev.end);
+      const day = p.month + '/' + p.day + '(' + DOW[p.dow] + ')';
+      if (ev.allDay) return day;
+      return day + ' ' + formatEventTime(ev.start) + '〜' + formatEventTime(ev.end);
     }
     return ev.scheduleText || '随時募集中';
   }
@@ -606,6 +608,7 @@
       scheduleType: start ? 'dated' : 'ongoing',
       start: start,
       end: end,
+      allDay: Boolean(start && raw.allDay),
       scheduleText: String(raw.scheduleText || ''),
       area: String(raw.area || ''),
       venue: String(raw.venue || ''),
@@ -904,7 +907,7 @@
       facts.appendChild(row);
     }
     if (ev.scheduleType === 'dated' && ev.start) {
-      fact('日時', formatEventTime(ev.start) + '〜' + formatEventTime(ev.end));
+      fact('日時', ev.allDay ? formatEventDate(ev) + '（時刻は掲載元で確認）' : formatEventTime(ev.start) + '〜' + formatEventTime(ev.end));
     } else if (ev.scheduleText) {
       fact('活動', ev.scheduleText);
     }
