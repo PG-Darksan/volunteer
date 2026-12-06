@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://volunteer.hisator-notebook.com/sitemap.xml

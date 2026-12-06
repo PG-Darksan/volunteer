@@ -4,19 +4,47 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>ボランティアレーダー — 近くのボランティア開催地を半径で探す</title>
-  <meta name="description" content="現在地や指定地点から半径◯km以内のボランティア開催地（環境・清掃、子ども・教育、福祉、地域、スポーツ、災害支援、動物愛護など）を、複数の情報源から地図と一覧で探せる。登録不要・無料">
+  <meta name="description" content="現在地や駅名から半径◯km以内のボランティア開催地（環境・清掃、子ども・教育、福祉、地域、スポーツ、災害支援、動物愛護など）を地図と一覧で探せる。activo・ぼ活！など7サイトの募集を毎日更新。登録不要・無料">
   <meta name="theme-color" content="#38D399">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="ボランティアレーダー">
   <meta property="og:title" content="ボランティアレーダー — 近くのボランティア開催地を半径で探す">
-  <meta property="og:description" content="現在地や指定地点から半径◯km以内のボランティア開催地を、複数の情報源から地図と一覧で探せる">
+  <meta property="og:description" content="現在地や駅名から半径◯km以内のボランティア開催地を地図と一覧で探せる。7サイトの募集を毎日更新し、初心者歓迎・単発OK・無料で絞り込める">
   <meta property="og:url" content="https://volunteer.hisator-notebook.com/">
   <meta property="og:locale" content="ja_JP">
+  <meta property="og:image" content="https://volunteer.hisator-notebook.com/ogp.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="ボランティアレーダー — 近くのボランティア開催地を半径で探す">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://volunteer.hisator-notebook.com/">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "name": "ボランティアレーダー",
+        "url": "https://volunteer.hisator-notebook.com/",
+        "description": "現在地や駅名から半径◯km以内のボランティア開催地を地図と一覧で探せるサイト",
+        "inLanguage": "ja"
+      },
+      {
+        "@type": "WebApplication",
+        "name": "ボランティアレーダー",
+        "url": "https://volunteer.hisator-notebook.com/",
+        "applicationCategory": "LifestyleApplication",
+        "operatingSystem": "Web",
+        "isAccessibleForFree": true,
+        "inLanguage": "ja"
+      }
+    ]
+  }
+  </script>
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css"
     integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="anonymous">
-  <link rel="stylesheet" href="./style.css?v=20261205-1">
+  <link rel="stylesheet" href="./style.css?v=20261207">
 </head>
 <body>
   <div class="page-shell">
@@ -31,7 +59,7 @@
               <circle cx="12" cy="12" r="1.2" fill="currentColor" stroke="none"/>
             </svg>
           </span>
-          <span class="brand-name">ボランティアレーダー</span>
+          <h1 class="brand-name">ボランティアレーダー<span class="brand-sub">近くのボランティア開催地を半径で探す</span></h1>
         </a>
       </div>
     </header>
@@ -110,7 +138,7 @@
         </div>
 
         <div class="results-head">
-          <h1 class="results-title" id="result-count">ボランティア情報を読み込み中…</h1>
+          <h2 class="results-title" id="result-count">ボランティア情報を読み込み中…</h2>
           <button id="share-btn" type="button" class="btn btn-secondary btn-sm">条件を共有</button>
         </div>
         <div class="sources-bar" id="sources-bar" hidden>
