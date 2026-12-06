@@ -26,7 +26,7 @@ from pathlib import Path
 from typing import Any
 
 JST = dt.timezone(dt.timedelta(hours=9))
-USER_AGENT = "Mozilla/5.0 (compatible; VolunteerRadarBot/1.0; +https://pg-darksan.github.io/volunteer/)"
+USER_AGENT = "Mozilla/5.0 (compatible; VolunteerRadarBot/1.0; +https://volunteer.hisator-notebook.com/)"
 
 # ---------------------------------------------------------------------------
 # All 47 Japanese prefectures: (short, full, slug, lat, lng)

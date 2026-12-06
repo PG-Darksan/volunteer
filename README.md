@@ -1,6 +1,6 @@
 # ボランティアレーダー (volunteer)
 
-公開URL: https://pg-darksan.github.io/volunteer/
+公開URL: https://volunteer.hisator-notebook.com/
 
 現在地や指定した地点から **半径◯km以内** のボランティア開催地（環境・清掃、子ども・教育、福祉・医療、地域・まちづくり、スポーツ・イベント、災害支援、動物愛護、国際・文化）を、地図と一覧で探せる Web アプリです。登録不要・無料。GitHub Pages で公開しています。
 
